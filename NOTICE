@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# NOTICE — android_device_samsung_milletwifi-common
+# NOTICE — android_device_samsung_milletlte-common
 
 <a id="english"></a>
 ## English
@@ -11,7 +11,7 @@
 - `init/init_millet.cpp` carries a BSD-3-Clause license header (The Linux Foundation / Evolution X Project).
 - File headers reference the Evolution X Project and the CyanogenMod Project.
 - Proprietary blobs listed in `common-proprietary-files.txt` are Samsung binaries; comments cite Galaxy S5 (G900F) and Galaxy S5 Mini (G800H) firmware builds as their source. They are not covered by this repository's license.
-- Device hardware: Samsung Galaxy Tab 4 family (milletwifi / SM-T330), Qualcomm MSM8226.
+- Device hardware: Samsung Galaxy Tab 4 family (milletlte / SM-T335), Qualcomm MSM8226.
 
 ---
 
@@ -27,6 +27,6 @@
 - يحمل `init/init_millet.cpp` ترويسة ترخيص BSD-3-Clause (‏The Linux Foundation / Evolution X Project).
 - تشير رؤوس الملفات إلى مشروعي Evolution X وCyanogenMod.
 - الملفات الثنائية المملوكة المدرجة في `common-proprietary-files.txt` ثنائيات Samsung؛ وتذكر التعليقات بناءات firmware من Galaxy S5 (‏G900F) وGalaxy S5 Mini (‏G800H) كمصدر لها. وهي غير مشمولة بترخيص هذا المستودع.
-- عتاد الجهاز: عائلة Samsung Galaxy Tab 4 (‏milletwifi / SM-T330) بمعالج Qualcomm MSM8226.
+- عتاد الجهاز: عائلة Samsung Galaxy Tab 4 (‏milletlte / SM-T335) بمعالج Qualcomm MSM8226.
 
 </div>

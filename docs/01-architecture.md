@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Architecture — android_device_samsung_milletwifi-common
+# Architecture — android_device_samsung_milletlte-common
 
 <a id="english"></a>
 ## English
 
 ## Purpose
 
-This document describes how the files in this common tree participate in a Evolution X build for the milletwifi device family. Per-device trees inherit from it; it in turn inherits from `device/samsung/msm8226-common` (see the device manifest).
+This document describes how the files in this common tree participate in a Evolution X build for the milletlte device family. Per-device trees inherit from it; it in turn inherits from `device/samsung/msm8226-common` (see the device manifest).
 
 ## Components
 
@@ -15,13 +15,13 @@ This document describes how the files in this common tree participate in a Evolu
 | ---- | ---- |
 | `BoardConfigCommon.mk` | Shared board configuration: includes `msm8226-common`, sets kernel source/image/cmdline, boot image packing (`BOARD_CUSTOM_BOOTIMG`, gzip ramdisk), partition sizes, display density, Bluetooth, radio, recovery, shims, and vendor sepolicy includes. |
 | `millet.mk` | Shared product contents: overlays, audio/media/sensor copy files, keylayouts, permissions, packages (FlipFlap, libsuspend, light HAL, libsecnativefeature, shims), screen dimensions, tablet characteristics. |
-| `Android.mk` / `Android.bp` | Build guard: subdirectories are only included when `TARGET_DEVICE` is `milletwifi`; the Soong namespace imports `device/samsung/msm8226-common`. |
+| `Android.mk` / `Android.bp` | Build guard: subdirectories are only included when `TARGET_DEVICE` is `milletlte`; the Soong namespace imports `device/samsung/msm8226-common`. |
 | `manifest.xml` | HIDL manifest: `android.hardware.light` 2.0 (`ILight`) and `vendor.lineage.livedisplay` 2.0 (`IDisplayColorCalibration`, `IReadingEnhancement`). |
 | `radio/single/` | Single-SIM radio configuration: `board.mk` adds the radio system properties and manifest; `manifest.xml` declares `android.hardware.radio` 1.1 (`IRadio`, `ISap` on `slot1`) and `android.hardware.radio.deprecated` 1.0 (`IOemHook`); `system.prop` sets `rild.libpath=/vendor/lib/libsec-ril.so` and related RIL properties. |
 | `system.prop` | Runtime properties: audio tuning, Bluetooth profile disables, camera flag, Dalvik heap sizes for the 1.5 GB device, GPS, HDMI, HWUI renderer (`skiagl`), media stagefright flags, `ro.config.low_ram=true`, sensor gesture disables, `ro.evolution.build.vendor_security_patch=2017-08-01`, Wi-Fi interface. |
 | `rootdir/etc/fstab.qcom` | First-stage fstab for eMMC partitions (`msm_sdcc.1`): system, userdata (with `reservedsize=128M` and `encryptable=footer` on this branch), cache, firmware (apnhlos, modem), persist, efs, misc (fota), boot, recovery; vold-managed SD/USB; zram swap at 50%. |
 | `rootdir/etc/init.target.rc` | Init script installed to the ramdisk. |
-| `init/init_millet.cpp` | `vendor_load_properties()` hook (BSD-3-Clause): reads `ro.bootloader`; for `T330XX*` bootloaders it sets the build fingerprint, device `milletwifi`, model `SM-T330`, and Wi-Fi-only properties. Built as `libinit_millet` (`TARGET_INIT_VENDOR_LIB`). |
+| `init/init_millet.cpp` | `vendor_load_properties()` hook (BSD-3-Clause): reads `ro.bootloader`; for `T335XX*` bootloaders it sets the build fingerprint, device `milletlte`, model `SM-T335`, and GSM telephony properties. Built as `libinit_millet` (`TARGET_INIT_VENDOR_LIB`). |
 | `audio/` | `audio_policy_configuration.xml`, `audio_effects.xml`, `audio_platform_info.xml`, `mixer_paths.xml` copied to vendor `etc/`. |
 | `bluetooth/bdroid_buildcfg.h` | Include directory for the Bluetooth bdroid build config (`BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR`). |
 | `configs/` | `media_profiles_V1_0.xml`, `media_codecs_performance.xml`, `sensors/_hals.conf`, `thermal-engine-8226.conf`. |
@@ -38,10 +38,10 @@ This document describes how the files in this common tree participate in a Evolu
 ## Inheritance chain
 
 ```
-android_device_samsung_milletwifi (device tree)
+android_device_samsung_milletlte (device tree)
         │  inherits millet.mk + BoardConfigCommon.mk
         ▼
-android_device_samsung_milletwifi-common  (this repository)
+android_device_samsung_milletlte-common  (this repository)
         │  includes msm8226-common BoardConfigCommon.mk
         ▼
 device/samsung/msm8226-common             (external dependency)
@@ -62,7 +62,7 @@ device/samsung/msm8226-common             (external dependency)
 
 ## الغرض
 
-تصف هذه الوثيقة كيفية مشاركة ملفات هذه الشجرة المشتركة في بناء Evolution X لعائلة أجهزة milletwifi. أشجار الأجهزة الفردية ترث منها؛ وهي بدورها ترث من `device/samsung/msm8226-common` (راجع the device manifest).
+تصف هذه الوثيقة كيفية مشاركة ملفات هذه الشجرة المشتركة في بناء Evolution X لعائلة أجهزة milletlte. أشجار الأجهزة الفردية ترث منها؛ وهي بدورها ترث من `device/samsung/msm8226-common` (راجع the device manifest).
 
 ## المكوّنات
 
@@ -70,13 +70,13 @@ device/samsung/msm8226-common             (external dependency)
 | ------ | ----- |
 | `BoardConfigCommon.mk` | تهيئة اللوحة المشتركة: تتضمّن `msm8226-common`، وتضبط مصدر/صورة/سطر أوامر النواة، وحزم صورة الإقلاع (`BOARD_CUSTOM_BOOTIMG`، ramdisk بضغط gzip)، وأحجام الأقسام، وكثافة الشاشة، والبلوتوث، والراديو، والاسترداد، والمكتبات الوسيطة، وتضمينات sepolicy للمورد. |
 | `millet.mk` | محتويات المنتج المشتركة: التراكبات، وملفات نسخ الصوت/الوسائط/الحساسات، وتخطيطات المفاتيح، والأذونات، والحزم (FlipFlap، libsuspend، IR light HAL، libsecnativefeature، shims)، وأبعاد الشاشة، وخصائص الجهاز اللوحي. |
-| `Android.mk` / `Android.bp` | حارس البناء: لا تُضمَّن المجلدات الفرعية إلا عندما يكون `TARGET_DEVICE` هو `milletwifi`؛ ونطاق Soong يستورد `device/samsung/msm8226-common`. |
+| `Android.mk` / `Android.bp` | حارس البناء: لا تُضمَّن المجلدات الفرعية إلا عندما يكون `TARGET_DEVICE` هو `milletlte`؛ ونطاق Soong يستورد `device/samsung/msm8226-common`. |
 | `manifest.xml` | بيان HIDL: `android.hardware.light` 2.0 (`ILight`) و`vendor.lineage.livedisplay` 2.0 (`IDisplayColorCalibration`، `IReadingEnhancement`). |
 | `radio/single/` | تهيئة راديو SIM واحدة: يضيف `board.mk` خصائص راديو النظام والـ manifest؛ ويصرّح `manifest.xml` عن `android.hardware.radio` 1.1 (`IRadio`، `ISap` على `slot1`) و`android.hardware.radio.deprecated` 1.0 (`IOemHook`)؛ ويضبط `system.prop` القيمة `rild.libpath=/vendor/lib/libsec-ril.so` وخصائص RIL ذات الصلة. |
 | `system.prop` | خصائص وقت التشغيل: ضبط الصوت، وتعطيل ملفات بلوتوث، وعلم الكاميرا، وأحجام heap لـ Dalvik للجهاز ذا 1.5 جيجابايت، وGPS، وHDMI، وعارض HWUI (`skiagl`)، وأعلام stagefright للوسائط، و`ro.config.low_ram=true`، وتعطيل إيماءات الحساسات، و`ro.evolution.build.vendor_security_patch=2017-08-01`، وواجهة Wi-Fi. |
 | `rootdir/etc/fstab.qcom` | fstab للمرحلة الأولى لأقسام eMMC (`msm_sdcc.1`): system، وuserdata (مع `reservedsize=128M` و`encryptable=footer` في هذا الفرع)، وcache، وfirmware (‏apnhlos، modem)، وpersist، وefs، وmisc (‏fota)، وboot، وrecovery؛ وأحجام SD/USB عبر vold؛ ومبادلة zram بنسبة 50%. |
 | `rootdir/etc/init.target.rc` | سكربت init يُثبَّت في ramdisk. |
-| `init/init_millet.cpp` | خطاف `vendor_load_properties()` (‏BSD-3-Clause): يقرأ `ro.bootloader`؛ ولمُحمِّلات `T330XX*` يضبط بصمة البناء والجهاز `milletwifi` والطراز `SM-T330` وخصائص Wi-Fi-only. يُبنى كـ `libinit_millet` (`TARGET_INIT_VENDOR_LIB`). |
+| `init/init_millet.cpp` | خطاف `vendor_load_properties()` (‏BSD-3-Clause): يقرأ `ro.bootloader`؛ ولمُحمِّلات `T335XX*` يضبط بصمة البناء والجهاز `milletlte` والطراز `SM-T335` وخصائص GSM/LTE. يُبنى كـ `libinit_millet` (`TARGET_INIT_VENDOR_LIB`). |
 | `audio/` | `audio_policy_configuration.xml` و`audio_effects.xml` و`audio_platform_info.xml` و`mixer_paths.xml` تُنسخ إلى `etc/` في المورد. |
 | `bluetooth/bdroid_buildcfg.h` | مجلد تضمين لتهيئة بناء bdroid الخاص بالبلوتوث (`BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR`). |
 | `configs/` | `media_profiles_V1_0.xml` و`media_codecs_performance.xml` و`sensors/_hals.conf` و`thermal-engine-8226.conf`. |
@@ -93,10 +93,10 @@ device/samsung/msm8226-common             (external dependency)
 ## سلسلة الوراثة
 
 ```
-android_device_samsung_milletwifi (شجرة الجهاز)
+android_device_samsung_milletlte (شجرة الجهاز)
         │  ترث millet.mk + BoardConfigCommon.mk
         ▼
-android_device_samsung_milletwifi-common  (هذا المستودع)
+android_device_samsung_milletlte-common  (هذا المستودع)
         │  تتضمّن BoardConfigCommon.mk من msm8226-common
         ▼
 device/samsung/msm8226-common             (تبعية خارجية)

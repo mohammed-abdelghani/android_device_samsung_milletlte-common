@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# android_device_samsung_milletwifi-common
+# android_device_samsung_milletlte-common
 
 <a id="english"></a>
 ## English
@@ -13,9 +13,9 @@ Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on Evoluti
 
 ## Overview
 
-This repository is the common (shared) device tree for the Samsung Galaxy Tab 4 family, internally named `milletwifi-common`. It is consumed by per-device trees such as `android_device_samsung_milletwifi` and holds everything the devices share: board configuration (`BoardConfigCommon.mk`), product contents (`millet.mk`), audio and media configuration, keylayouts, recovery settings, SELinux additions, init hooks, library shims, system properties, the proprietary blob list, and the extraction scripts.
+This repository is the common (shared) device tree for the Samsung Galaxy Tab 4 family, internally named `milletlte-common`. It is consumed by per-device trees such as `android_device_samsung_milletlte` and holds everything the devices share: board configuration (`BoardConfigCommon.mk`), product contents (`millet.mk`), audio and media configuration, keylayouts, recovery settings, SELinux additions, init hooks, library shims, system properties, the proprietary blob list, and the extraction scripts.
 
-It builds on `device/samsung/msm8226-common` (per the device manifest) and the milletwifi kernel repository. The branch tracks Evolution X (Android 10).
+It builds on `device/samsung/msm8226-common` (per the device manifest) and the milletlte kernel repository. The branch tracks Evolution X (Android 10).
 
 ## Status and verification scope
 
@@ -37,7 +37,7 @@ See [docs/01-architecture.md](docs/01-architecture.md) for component roles.
 
 ```mermaid
 flowchart LR
-    PDT["Per-device tree<br/>(e.g. milletwifi)"] --> C["milletwifi-common<br/>(this repository)"]
+    PDT["Per-device tree<br/>(e.g. milletlte)"] --> C["milletlte-common<br/>(this repository)"]
     C --> M["msm8226-common<br/>(BoardConfig, radio)"]
     PDT --> PM["product makefiles<br/>+ overlays"]
     C --> SC["shared config, blobs,<br/>audio/media/sepolicy"]
@@ -50,14 +50,14 @@ This repository is the middle layer: device trees inherit `millet.mk` and `Board
 
 | Device (codename / model) | SoC | Architecture | DTS file (kernel repo) | defconfig (kernel repo) | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | ---------------------- | ----------------------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi); millet family shared | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (SKU variants r00–r05) | `arch/arm/configs/evolution_milletwifi_defconfig` | Not documented in this repository | eMMC | No — full tree not available | No — no emulator target | Not tested on hardware |
+| milletlte / SM-T335 (Tab 4 8.0 Wi-Fi); millet family shared | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (SKU variants r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | Not documented in this repository | eMMC | No — full tree not available | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
-Place this repository at `device/samsung/milletwifi-common` inside a synced Evolution X tree, alongside the per-device tree and the kernel repository (see the device manifest). The extraction scripts must run from a device tree directory, not from this common tree:
+Place this repository at `device/samsung/milletlte-common` inside a synced Evolution X tree, alongside the per-device tree and the kernel repository (see the device manifest). The extraction scripts must run from a device tree directory, not from this common tree:
 
 ```bash
-# From device/samsung/milletwifi (the device tree):
+# From device/samsung/milletlte (the device tree):
 ./extract-files.sh            # pulls blobs via adb, or pass an expanded ROM path
 ./setup-makefiles.sh          # regenerates vendor makefiles without a device
 ```
@@ -67,10 +67,10 @@ Both chain into this tree's `extract-files.sh`/`setup-makefiles.sh`, which requi
 ## Repository layout
 
 ```
-android_device_samsung_milletwifi-common/
+android_device_samsung_milletlte-common/
 ├── BoardConfigCommon.mk      # shared board configuration
 ├── millet.mk                 # shared product contents
-├── Android.mk / Android.bp   # build inclusion guard (TARGET_DEVICE=milletwifi)
+├── Android.mk / Android.bp   # build inclusion guard (TARGET_DEVICE=milletlte)
 ├── manifest.xml              # HIDL: light 2.0, livedisplay 2.0
 ├── system.prop               # system/vendor properties
 ├── common-proprietary-files.txt  # blob list with pinned hashes
@@ -94,7 +94,7 @@ android_device_samsung_milletwifi-common/
 
 ## Customizing shared configuration
 
-Changes that affect all milletwifi devices belong here; device-specific changes belong in the per-device tree. Key entry points: `BoardConfigCommon.mk` (hardware abstraction), `millet.mk` (packages and copy files), `system.prop` (runtime properties), `rootdir/etc/fstab.qcom` (partition mounting), and `sepolicy/` (SELinux).
+Changes that affect all milletlte devices belong here; device-specific changes belong in the per-device tree. Key entry points: `BoardConfigCommon.mk` (hardware abstraction), `millet.mk` (packages and copy files), `system.prop` (runtime properties), `rootdir/etc/fstab.qcom` (partition mounting), and `sepolicy/` (SELinux).
 
 ## Known limitations
 
@@ -121,7 +121,7 @@ Editing `fstab.qcom`, partition sizes, or boot-image parameters can make the dev
 
 ## Contributing and security reporting
 
-Contributions are submitted as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`). See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Contributions are submitted as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_device_samsung_milletlte-common`). See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
@@ -145,9 +145,9 @@ Evolution X and CyanogenMod projects per file headers; Samsung for device firmwa
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة الأجهزة المشتركة لعائلة Samsung Galaxy Tab 4، باسمها الداخلي `milletwifi-common`. تستهلكه أشجار الأجهزة الفردية مثل `android_device_samsung_milletwifi`، ويضم كل ما تتشاركه الأجهزة: تهيئة اللوحة (`BoardConfigCommon.mk`)، ومحتويات المنتج (`millet.mk`)، وتهيئة الصوت والوسائط، وتخطيطات المفاتيح، وإعدادات الاسترداد، وإضافات SELinux، وخطافات init، ومكتبات التجسير (shims)، وخصائص النظام، وقائمة الملفات الثنائية المملوكة، وسكربتات الاستخراج.
+هذا المستودع هو شجرة الأجهزة المشتركة لعائلة Samsung Galaxy Tab 4، باسمها الداخلي `milletlte-common`. تستهلكه أشجار الأجهزة الفردية مثل `android_device_samsung_milletlte`، ويضم كل ما تتشاركه الأجهزة: تهيئة اللوحة (`BoardConfigCommon.mk`)، ومحتويات المنتج (`millet.mk`)، وتهيئة الصوت والوسائط، وتخطيطات المفاتيح، وإعدادات الاسترداد، وإضافات SELinux، وخطافات init، ومكتبات التجسير (shims)، وخصائص النظام، وقائمة الملفات الثنائية المملوكة، وسكربتات الاستخراج.
 
-يبني على `device/samsung/msm8226-common` (وفق the device manifest) وعلى مستودع نواة milletwifi. الفرع يتتبع Evolution X (أندرويد 11).
+يبني على `device/samsung/msm8226-common` (وفق the device manifest) وعلى مستودع نواة milletlte. الفرع يتتبع Evolution X (أندرويد 11).
 
 ## حالة المشروع ونطاق التحقق
 
@@ -169,8 +169,8 @@ Evolution X and CyanogenMod projects per file headers; Samsung for device firmwa
 
 ```
 +---------------------+     +--------------------------+     +----------------------+
-| Per-device tree     | --> |  milletwifi-common       | --> | msm8226-common       |
-| (e.g. milletwifi)   |     |  (this repository)       |     | (BoardConfig, radio) |
+| Per-device tree     | --> |  milletlte-common       | --> | msm8226-common       |
+| (e.g. milletlte)   |     |  (this repository)       |     | (BoardConfig, radio) |
 +---------------------+     +--------------------------+     +----------------------+
           |                            |                              |
           v                            v                              v
@@ -184,14 +184,14 @@ Evolution X and CyanogenMod projects per file headers; Samsung for device firmwa
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi)؛ ‏مشترك لعائلة millet | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (‏متغيرات SKU‏ r00–r05) | `arch/arm/configs/evolution_milletwifi_defconfig` | غير موثّق في هذا المستودع | eMMC | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletlte / SM-T335 (‏Tab 4 8.0 Wi-Fi)؛ ‏مشترك لعائلة millet | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (‏متغيرات SKU‏ r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
-ضع هذا المستودع في المسار `device/samsung/milletwifi-common` داخل شجرة Evolution X متزامَنة، بجانب شجرة الجهاز ومستودع النواة (راجع the device manifest). يجب تشغيل سكربتات الاستخراج من مجلد شجرة الجهاز وليس من هذه الشجرة المشتركة:
+ضع هذا المستودع في المسار `device/samsung/milletlte-common` داخل شجرة Evolution X متزامَنة، بجانب شجرة الجهاز ومستودع النواة (راجع the device manifest). يجب تشغيل سكربتات الاستخراج من مجلد شجرة الجهاز وليس من هذه الشجرة المشتركة:
 
 ```bash
-# من داخل device/samsung/milletwifi (شجرة الجهاز):
+# من داخل device/samsung/milletlte (شجرة الجهاز):
 ./extract-files.sh            # يسحب blobs عبر adb، أو مرّر مسار ROM مفكوكًا
 ./setup-makefiles.sh          # يعيد توليد ملفات makefiles للمورد دون جهاز
 ```
@@ -201,10 +201,10 @@ Evolution X and CyanogenMod projects per file headers; Samsung for device firmwa
 ## هيكل المستودع
 
 ```
-android_device_samsung_milletwifi-common/
+android_device_samsung_milletlte-common/
 ├── BoardConfigCommon.mk      # تهيئة اللوحة المشتركة
 ├── millet.mk                 # محتويات المنتج المشتركة
-├── Android.mk / Android.bp   # حارس البناء (‏TARGET_DEVICE=milletwifi)
+├── Android.mk / Android.bp   # حارس البناء (‏TARGET_DEVICE=milletlte)
 ├── manifest.xml              # ‏HIDL: إضاءة 2.0، livedisplay 2.0
 ├── system.prop               # خصائص النظام/المورد
 ├── common-proprietary-files.txt  # قائمة blobs ببصمات مثبتة
@@ -228,7 +228,7 @@ android_device_samsung_milletwifi-common/
 
 ## تخصيص التهيئة المشتركة
 
-التغييرات المؤثرة في كل أجهزة milletwifi تنتمي إلى هنا؛ وتغييرات الجهاز المحدد تنتمي إلى شجرة الجهاز. نقاط الدخول الرئيسية: `BoardConfigCommon.mk` (تجريد العتاد)، `millet.mk` (الحزم وملفات النسخ)، `system.prop` (خصائص وقت التشغيل)، `rootdir/etc/fstab.qcom` (تركيب الأقسام)، و`sepolicy/` (SELinux).
+التغييرات المؤثرة في كل أجهزة milletlte تنتمي إلى هنا؛ وتغييرات الجهاز المحدد تنتمي إلى شجرة الجهاز. نقاط الدخول الرئيسية: `BoardConfigCommon.mk` (تجريد العتاد)، `millet.mk` (الحزم وملفات النسخ)، `system.prop` (خصائص وقت التشغيل)، `rootdir/etc/fstab.qcom` (تركيب الأقسام)، و`sepolicy/` (SELinux).
 
 ## القيود المعروفة
 
@@ -255,7 +255,7 @@ android_device_samsung_milletwifi-common/
 
 ## المساهمة والإبلاغ الأمني
 
-تُقدَّم المساهمات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`). راجع [CONTRIBUTING.md](CONTRIBUTING.md) و[SECURITY.md](SECURITY.md).
+تُقدَّم المساهمات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_device_samsung_milletlte-common`). راجع [CONTRIBUTING.md](CONTRIBUTING.md) و[SECURITY.md](SECURITY.md).
 
 ## الترخيص
 

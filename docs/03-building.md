@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Building — android_device_samsung_milletwifi-common
+# Building — android_device_samsung_milletlte-common
 
 <a id="english"></a>
 ## English
@@ -8,23 +8,23 @@
 ## Prerequisites
 
 - A synced Evolution X (Android 10) source tree.
-- This repository at `device/samsung/milletwifi-common`.
-- `device/samsung/msm8226-common` (declared in the device manifest) and `android_kernel_samsung_milletwifi` at `kernel/`.
-- A per-device tree such as `android_device_samsung_milletwifi` at `device/samsung/milletwifi`.
+- This repository at `device/samsung/milletlte-common`.
+- `device/samsung/msm8226-common` (declared in the device manifest) and `android_kernel_samsung_milletlte` at `kernel/`.
+- A per-device tree such as `android_device_samsung_milletlte` at `device/samsung/milletlte`.
 - `adb` access to a running device or an expanded stock ROM for blob extraction.
 
 ## How this tree is included
 
-`Android.mk` includes all subdirectories only when `TARGET_DEVICE` equals `milletwifi`; `Android.bp` declares a Soong namespace importing `device/samsung/msm8226-common`. The per-device `BoardConfig.mk` includes this tree's `BoardConfigCommon.mk`, and its product makefile inherits `millet.mk`.
+`Android.mk` includes all subdirectories only when `TARGET_DEVICE` equals `milletlte`; `Android.bp` declares a Soong namespace importing `device/samsung/msm8226-common`. The per-device `BoardConfig.mk` includes this tree's `BoardConfigCommon.mk`, and its product makefile inherits `millet.mk`.
 
 ## Extracting proprietary blobs
 
-The scripts in this tree are invoked by the per-device tree's scripts (`extract-files.sh`/`setup-makefiles.sh` in `device/samsung/milletwifi`), which export `DEVICE_COMMON=milletwifi-common`, `DEVICE=milletwifi`, and `VENDOR=samsung`. They must not be run directly: without those variables the scripts print an error and exit 1.
+The scripts in this tree are invoked by the per-device tree's scripts (`extract-files.sh`/`setup-makefiles.sh` in `device/samsung/milletlte`), which export `DEVICE_COMMON=milletlte-common`, `DEVICE=milletlte`, and `VENDOR=samsung`. They must not be run directly: without those variables the scripts print an error and exit 1.
 
 Expected flow from the device tree:
 
 ```bash
-cd device/samsung/milletwifi
+cd device/samsung/milletlte
 ./extract-files.sh                  # SRC defaults to adb; or pass an expanded ROM path
 ./setup-makefiles.sh                # regenerates vendor makefiles only
 ```
@@ -37,7 +37,7 @@ This tree's scripts then run `extract`/`write_makefiles` over `common-proprietar
 
 ## Building the image
 
-Select `evolution_milletwifi-userdebug` (or `-user`/`-eng`) and build with the standard Android flow (`lunch`/`breakfast`, then `m`); see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete tree set and extracted blobs.
+Select `evolution_milletlte-userdebug` (or `-user`/`-eng`) and build with the standard Android flow (`lunch`/`breakfast`, then `m`); see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete tree set and extracted blobs.
 
 ## Verifying this repository alone
 
@@ -52,7 +52,7 @@ scripts/check-docs.sh                          # documentation consistency
 
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
-| `error: This is a script in a common tree` | Script run directly instead of via the device tree | Run `./extract-files.sh` from `device/samsung/milletwifi` |
+| `error: This is a script in a common tree` | Script run directly instead of via the device tree | Run `./extract-files.sh` from `device/samsung/milletlte` |
 | `Unable to find helper script` | Missing Evolution X `tools/extract-utils` | Run inside a synced source tree |
 | Build errors about `msm8226-common` | Missing sibling dependency | Sync `android_device_samsung_msm8226-common` per the device manifest |
 | Wrong partition layout at boot | fstab/`BOARD_*PARTITION_SIZE` mismatch with device firmware | Compare `rootdir/etc/fstab.qcom` and `BoardConfigCommon.mk` against the target SKU |
@@ -68,23 +68,23 @@ scripts/check-docs.sh                          # documentation consistency
 ## المتطلبات المسبقة
 
 - شجرة مصدر Evolution X (أندرويد 11) متزامَنة.
-- هذا المستودع في المسار `device/samsung/milletwifi-common`.
-- `device/samsung/msm8226-common` (مُعلَن في the device manifest) و`android_kernel_samsung_milletwifi` في المسار `kernel/`.
-- شجرة جهاز فردية مثل `android_device_samsung_milletwifi` في المسار `device/samsung/milletwifi`.
+- هذا المستودع في المسار `device/samsung/milletlte-common`.
+- `device/samsung/msm8226-common` (مُعلَن في the device manifest) و`android_kernel_samsung_milletlte` في المسار `kernel/`.
+- شجرة جهاز فردية مثل `android_device_samsung_milletlte` في المسار `device/samsung/milletlte`.
 - وصول `adb` إلى جهاز يعمل أو ROM مصنع مفكوك لاستخراج blobs.
 
 ## كيفية ضمّ هذه الشجرة
 
-يضمّن `Android.mk` جميع المجلدات الفرعية فقط عندما يكون `TARGET_DEVICE` هو `milletwifi`؛ ويصرّح `Android.bp` عن نطاق Soong يستورد `device/samsung/msm8226-common`. أما `BoardConfig.mk` في شجرة الجهاز فيتضمّن `BoardConfigCommon.mk` لهذه الشجرة، وملف تعريف منتجه يرث `millet.mk`.
+يضمّن `Android.mk` جميع المجلدات الفرعية فقط عندما يكون `TARGET_DEVICE` هو `milletlte`؛ ويصرّح `Android.bp` عن نطاق Soong يستورد `device/samsung/msm8226-common`. أما `BoardConfig.mk` في شجرة الجهاز فيتضمّن `BoardConfigCommon.mk` لهذه الشجرة، وملف تعريف منتجه يرث `millet.mk`.
 
 ## استخراج الملفات الثنائية المملوكة
 
-تُستدعى السكربتات في هذه الشجرة من سكربتات شجرة الجهاز (`extract-files.sh`/`setup-makefiles.sh` في `device/samsung/milletwifi`) التي تصدّر `DEVICE_COMMON=milletwifi-common` و`DEVICE=milletwifi` و`VENDOR=samsung`. يجب ألا تُشغَّل مباشرة: فبدون تلك المتغيرات تطبع السكربتات خطأ وتخرج بالرمز 1.
+تُستدعى السكربتات في هذه الشجرة من سكربتات شجرة الجهاز (`extract-files.sh`/`setup-makefiles.sh` في `device/samsung/milletlte`) التي تصدّر `DEVICE_COMMON=milletlte-common` و`DEVICE=milletlte` و`VENDOR=samsung`. يجب ألا تُشغَّل مباشرة: فبدون تلك المتغيرات تطبع السكربتات خطأ وتخرج بالرمز 1.
 
 التدفق المتوقع من شجرة الجهاز:
 
 ```bash
-cd device/samsung/milletwifi
+cd device/samsung/milletlte
 ./extract-files.sh                  # ‏SRC افتراضيًا adb؛ أو مرّر مسار ROM مفكوكًا
 ./setup-makefiles.sh                # يعيد توليد ملفات makefiles للمورد فقط
 ```
@@ -97,7 +97,7 @@ cd device/samsung/milletwifi
 
 ## بناء الصورة
 
-اختر `evolution_milletwifi-userdebug` (أو `-user`/`-eng`) وابنِ بالتدفق القياسي لأندرويد (`lunch`/`breakfast` ثم `m`)؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب مجموعة الأشجار كاملة وملفات blobs المستخرجة.
+اختر `evolution_milletlte-userdebug` (أو `-user`/`-eng`) وابنِ بالتدفق القياسي لأندرويد (`lunch`/`breakfast` ثم `m`)؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب مجموعة الأشجار كاملة وملفات blobs المستخرجة.
 
 ## التحقق من هذا المستودع منفردًا
 
@@ -112,7 +112,7 @@ scripts/check-docs.sh                          # اتساق الوثائق
 
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
-| `error: This is a script in a common tree` | تشغيل السكربت مباشرة بدلًا من شجرة الجهاز | شغّل `./extract-files.sh` من `device/samsung/milletwifi` |
+| `error: This is a script in a common tree` | تشغيل السكربت مباشرة بدلًا من شجرة الجهاز | شغّل `./extract-files.sh` من `device/samsung/milletlte` |
 | `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ Evolution X | شغّل داخل شجرة مصدر متزامَنة |
 | أخطاء بناء تتعلق بـ `msm8226-common` | غياب التبعية الشقيقة | زامن `android_device_samsung_msm8226-common` وفق the device manifest |
 | تخطيط أقسام خاطئ عند الإقلاع | عدم تطابق fstab/`BOARD_*PARTITION_SIZE` مع firmware الجهاز | قارن `rootdir/etc/fstab.qcom` و`BoardConfigCommon.mk` مع SKU المستهدف |

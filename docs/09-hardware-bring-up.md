@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Hardware bring-up — android_device_samsung_milletwifi-common
+# Hardware bring-up — android_device_samsung_milletlte-common
 
 <a id="english"></a>
 ## English
@@ -9,15 +9,15 @@ This checklist covers verification steps that could not be executed during docum
 
 ## Preconditions
 
-- Unlocked bootloader on a `milletwifi` device.
-- Bootable image set built from the full tree (`milletwifi` device tree + this common tree + `msm8226-common` + kernel + vendor blobs).
+- Unlocked bootloader on a `milletlte` device.
+- Bootable image set built from the full tree (`milletlte` device tree + this common tree + `msm8226-common` + kernel + vendor blobs).
 - `adb`/`fastboot` from Android SDK platform-tools.
 
 ## First-boot verification (not executed)
 
 ```bash
-adb shell getprop ro.build.fingerprint     # expect samsung/milletwifixx/milletwifi:5.1.1/...
-adb shell getprop ro.product.model         # expect SM-T330
+adb shell getprop ro.build.fingerprint     # expect samsung/milletltexx/milletlte:5.1.1/...
+adb shell getprop ro.product.model         # expect SM-T335
 adb shell getprop wifi.interface           # expect wlan0
 adb shell cat /proc/swaps                  # expect zram0 swap entry
 adb shell getenforce                       # expect Enforcing
@@ -40,7 +40,7 @@ Expected: `/data` mounted with `encryptable=footer` metadata reservation (128 Mi
 
 ## Radio checks (not executed)
 
-The device is Wi-Fi-only; the single-SIM radio configuration exists for the millet family. Verify `rild` starts (`adb shell getprop init.svc.rild`) and `android.hardware.radio@1.1` HIDL service registers, without expecting cellular service on the Wi-Fi SKU.
+The device is the LTE variant; the single-SIM radio configuration is active. Verify `rild` starts (`adb shell getprop init.svc.rild`), `android.hardware.radio@1.1` HIDL service registers, and mobile data / calls work.
 
 ## SELinux checks (not executed)
 
@@ -64,15 +64,15 @@ Boot to recovery (`adb reboot recovery`) and confirm the swipe-based UI appears 
 
 ## المتطلبات المسبقة
 
-- مُحمِّل إقلاع مفتوح على جهاز `milletwifi`.
-- مجموعة صور قابلة للإقلاع مبنية من الشجرة الكاملة (شجرة `milletwifi` + هذه الشجرة المشتركة + `msm8226-common` + النواة + ملفات المورد).
+- مُحمِّل إقلاع مفتوح على جهاز `milletlte`.
+- مجموعة صور قابلة للإقلاع مبنية من الشجرة الكاملة (شجرة `milletlte` + هذه الشجرة المشتركة + `msm8226-common` + النواة + ملفات المورد).
 - `adb`/`fastboot` من Android SDK platform-tools.
 
 ## التحقق من أول إقلاع (غير منفَّذ)
 
 ```bash
-adb shell getprop ro.build.fingerprint     # المتوقع samsung/milletwifixx/milletwifi:5.1.1/...
-adb shell getprop ro.product.model         # المتوقع SM-T330
+adb shell getprop ro.build.fingerprint     # المتوقع samsung/milletltexx/milletlte:5.1.1/...
+adb shell getprop ro.product.model         # المتوقع SM-T335
 adb shell getprop wifi.interface           # المتوقع wlan0
 adb shell cat /proc/swaps                  # المتوقع سطر swap لـ zram0
 adb shell getenforce                       # المتوقع Enforcing

@@ -4,7 +4,7 @@
     "target_path": "device/samsung/msm8226-common"
   },
   {
-    "repository": "android_kernel_samsung_milletwifi",
+    "repository": "android_kernel_samsung_milletlte",
     "target_path": "kernel"
   }
 ]

@@ -16,4 +16,4 @@
 
 # Board specific SELinux policy variable definitions
 BOARD_VENDOR_SEPOLICY_DIRS += \
-    device/samsung/milletwifi-common/sepolicy/common
+    device/samsung/milletlte-common/sepolicy/common
