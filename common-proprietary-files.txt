@@ -158,11 +158,14 @@ vendor/lib/libqmi_common_so.so|3897273e86aa97f48a746fd99842b9c9c7911156
 vendor/lib/libqmi_csi.so|538b67bf4ddff038ec166f58aa17280d4d0a53d6
 vendor/lib/libqmi_encdec.so|cb34e91bddb631a1e0761210be9022004349b37e
 vendor/lib/libqmiservices.so|7c9983e79c1bca269069ef6dc0a5e549d4009ad4
+vendor/lib/libtime_genoff.so
+vendor/lib/libstlport.so
 
 # Radio - Pinned to Samsung Galaxy S5 Mini G800HXXU1CRJ1_G800HXEO1CRJ1
 bin/qmuxd:vendor/bin/qmuxd|cfc4752ad51a706f0b7a26dd78c1c2da74a0ea64
 bin/rfs_access:vendor/bin/rfs_access|1ec2c9f2d81a1fdc6f676ed0ca882bd80aecad4a
 bin/rmt_storage:vendor/bin/rmt_storage|37e230681465c787ff48ef431f94fcf31b3afbf3
+bin/netmgrd:vendor/bin/netmgrd
 bin/efsks:vendor/bin/efsks
 bin/ks:vendor/bin/ks
 bin/qcks:vendor/bin/qcks
