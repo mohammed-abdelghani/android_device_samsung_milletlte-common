@@ -19,7 +19,7 @@ Submit changes as pull requests to the GitHub repository (`github.com/mohammed-a
 
 ## Commit style
 
-Follow the existing history: short imperative subjects such as `fstab: reserve metadata space on /data for Android 10`.
+Follow the existing history: short imperative subjects such as `fstab: reserve metadata space on /data for Android 11`.
 
 ---
 
@@ -43,6 +43,6 @@ Follow the existing history: short imperative subjects such as `fstab: reserve m
 
 ## أسلوب الالتزامات
 
-اتبع السجل الحالي: عناوين أمرية قصيرة مثل `fstab: reserve metadata space on /data for Android 10`.
+اتبع السجل الحالي: عناوين أمرية قصيرة مثل `fstab: reserve metadata space on /data for Android 11`.
 
 </div>
