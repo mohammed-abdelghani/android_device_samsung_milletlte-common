@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on /e/OS.
+Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on Pixel Experience 10.
 
 [العربية](#arabic)
 
@@ -15,18 +15,18 @@ Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on /e/OS.
 
 This repository is the common (shared) device tree for the Samsung Galaxy Tab 4 family, internally named `milletlte-common`. It is consumed by per-device trees such as `android_device_samsung_milletlte` and holds everything the devices share: board configuration (`BoardConfigCommon.mk`), product contents (`millet.mk`), audio and media configuration, keylayouts, recovery settings, SELinux additions, init hooks, library shims, system properties, the proprietary blob list, and the extraction scripts.
 
-It builds on `device/samsung/msm8226-common` (per the device manifest) and the milletlte kernel repository. The branch tracks /e/OS (Android 10).
+It builds on `device/samsung/msm8226-common` (per the device manifest) and the milletlte kernel repository. The branch tracks Pixel Experience 10 (Android 10).
 
 ## Status and verification scope
 
 - Verified in this repository: file contents, `bash -n` script syntax, and the fstab differences between the `main` and `pe-10` branches.
-- Not verified: a full build (requires the synced /e/OS tree, the `msm8226-common` tree, the kernel tree, and extracted vendor blobs) and any on-device test. No hardware was attached.
+- Not verified: a full build (requires the synced Pixel Experience 10 tree, the `msm8226-common` tree, the kernel tree, and extracted vendor blobs) and any on-device test. No hardware was attached.
 
 ## Features
 
 - Shared board configuration: kernel image/cmdline, boot image layout, partition sizes, display density.
 - Audio policy, mixer paths, media profiles, and codec configuration for MSM8226.
-- Radio (single-SIM) configuration and HIDL manifests for radio, light, and /e/OS live-display features.
+- Radio (single-SIM) configuration and HIDL manifests for radio, light, and Pixel Experience 10 live-display features.
 - SELinux additions covering firmware partitions, TEE SPI data, and a kernel UART workaround.
 - Zram-backed swap tuning and low-RAM properties for the 1.5 GB device.
 - Proprietary blob manifest with pinned SHA-1 hashes.
@@ -54,7 +54,7 @@ This repository is the middle layer: device trees inherit `millet.mk` and `Board
 
 ## Getting started
 
-Place this repository at `device/samsung/milletlte-common` inside a synced /e/OS tree, alongside the per-device tree and the kernel repository (see the device manifest). The extraction scripts must run from a device tree directory, not from this common tree:
+Place this repository at `device/samsung/milletlte-common` inside a synced Pixel Experience 10 tree, alongside the per-device tree and the kernel repository (see the device manifest). The extraction scripts must run from a device tree directory, not from this common tree:
 
 ```bash
 # From device/samsung/milletlte (the device tree):
@@ -129,7 +129,7 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 ## Credits
 
-/e/OS and CyanogenMod projects per file headers; Samsung for device firmware and blobs; The Linux Foundation for the init hook license lineage.
+Pixel Experience 10 and CyanogenMod projects per file headers; Samsung for device firmware and blobs; The Linux Foundation for the init hook license lineage.
 
 ---
 
@@ -139,7 +139,7 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 ## العربية
 
-تهيئة أجهزة مشتركة (Common Device Configuration) لأجهزة Samsung Galaxy Tab 4 (‏millet‏) على /e/OS.
+تهيئة أجهزة مشتركة (Common Device Configuration) لأجهزة Samsung Galaxy Tab 4 (‏millet‏) على Pixel Experience 10.
 
 [English](#english)
 
@@ -147,18 +147,18 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 هذا المستودع هو شجرة الأجهزة المشتركة لعائلة Samsung Galaxy Tab 4، باسمها الداخلي `milletlte-common`. تستهلكه أشجار الأجهزة الفردية مثل `android_device_samsung_milletlte`، ويضم كل ما تتشاركه الأجهزة: تهيئة اللوحة (`BoardConfigCommon.mk`)، ومحتويات المنتج (`millet.mk`)، وتهيئة الصوت والوسائط، وتخطيطات المفاتيح، وإعدادات الاسترداد، وإضافات SELinux، وخطافات init، ومكتبات التجسير (shims)، وخصائص النظام، وقائمة الملفات الثنائية المملوكة، وسكربتات الاستخراج.
 
-يبني على `device/samsung/msm8226-common` (وفق the device manifest) وعلى مستودع نواة milletlte. الفرع يتتبع /e/OS (أندرويد 11).
+يبني على `device/samsung/msm8226-common` (وفق the device manifest) وعلى مستودع نواة milletlte. الفرع يتتبع Pixel Experience 10 (أندرويد 11).
 
 ## حالة المشروع ونطاق التحقق
 
 - تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وفروقات fstab بين فرعي `main` و`pe-10`.
-- لم يتم التحقق من: بناء كامل (يتطلب شجرة /e/OS متزامَنة وشجرة `msm8226-common` وشجرة النواة وملفات المورد المستخرجة)، وأي اختبار على جهاز. لم يُوصَل عتاد.
+- لم يتم التحقق من: بناء كامل (يتطلب شجرة Pixel Experience 10 متزامَنة وشجرة `msm8226-common` وشجرة النواة وملفات المورد المستخرجة)، وأي اختبار على جهاز. لم يُوصَل عتاد.
 
 ## المزايا
 
 - تهيئة لوحة مشتركة: صورة النواة وسطر الأوامر، وتخطيط صورة الإقلاع، وأحجام الأقسام، وكثافة الشاشة.
 - سياسة صوت ومزج مسارات وملفات وسائط وتهيئة مرمّزات لـ MSM8226.
-- تهيئة راديو (شريحة SIM واحدة) وبيانات HIDL للراديو والإضاءة وميزات LiveDisplay من /e/OS.
+- تهيئة راديو (شريحة SIM واحدة) وبيانات HIDL للراديو والإضاءة وميزات LiveDisplay من Pixel Experience 10.
 - إضافات SELinux تغطي أقسام البرنامج الثابت وبيانات TEE SPI وحل بديل لنواة UART.
 - ضبط zram والخصائص منخفضة الذاكرة (low-RAM) للجهاز ذا الـ 1.5 جيجابايت.
 - بيان blobs مملوكة ببصمات SHA-1 مثبتة.
@@ -188,7 +188,7 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 ## البدء السريع
 
-ضع هذا المستودع في المسار `device/samsung/milletlte-common` داخل شجرة /e/OS متزامَنة، بجانب شجرة الجهاز ومستودع النواة (راجع the device manifest). يجب تشغيل سكربتات الاستخراج من مجلد شجرة الجهاز وليس من هذه الشجرة المشتركة:
+ضع هذا المستودع في المسار `device/samsung/milletlte-common` داخل شجرة Pixel Experience 10 متزامَنة، بجانب شجرة الجهاز ومستودع النواة (راجع the device manifest). يجب تشغيل سكربتات الاستخراج من مجلد شجرة الجهاز وليس من هذه الشجرة المشتركة:
 
 ```bash
 # من داخل device/samsung/milletlte (شجرة الجهاز):
@@ -263,6 +263,6 @@ android_device_samsung_milletlte-common/
 
 ## الاعتمادات
 
-مشروعا /e/OS وCyanogenMod وفق رؤوس الملفات؛ وSamsung لبرنامجها الثنائي وملفات blobs؛ ومؤسسة Linux لأصل ترخيص خطاف init.
+مشروعا Pixel Experience 10 وCyanogenMod وفق رؤوس الملفات؛ وSamsung لبرنامجها الثنائي وملفات blobs؛ ومؤسسة Linux لأصل ترخيص خطاف init.
 
 </div>
