@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on /e/OS 11 11.
+Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on /e/OS.
 
 [العربية](#arabic)
 
@@ -15,18 +15,18 @@ Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on /e/OS 1
 
 This repository is the common (shared) device tree for the Samsung Galaxy Tab 4 family, internally named `milletlte-common`. It is consumed by per-device trees such as `android_device_samsung_milletlte` and holds everything the devices share: board configuration (`BoardConfigCommon.mk`), product contents (`millet.mk`), audio and media configuration, keylayouts, recovery settings, SELinux additions, init hooks, library shims, system properties, the proprietary blob list, and the extraction scripts.
 
-It builds on `device/samsung/msm8226-common` (per the device manifest) and the milletlte kernel repository. The branch tracks /e/OS 11 11 (Android 10).
+It builds on `device/samsung/msm8226-common` (per the device manifest) and the milletlte kernel repository. The branch tracks /e/OS (Android 11).
 
 ## Status and verification scope
 
 - Verified in this repository: file contents, `bash -n` script syntax, and the fstab differences between the `main` and `eos-11` branches.
-- Not verified: a full build (requires the synced /e/OS 11 11 tree, the `msm8226-common` tree, the kernel tree, and extracted vendor blobs) and any on-device test. No hardware was attached.
+- Not verified: a full build (requires the synced /e/OS tree, the `msm8226-common` tree, the kernel tree, and extracted vendor blobs) and any on-device test. No hardware was attached.
 
 ## Features
 
 - Shared board configuration: kernel image/cmdline, boot image layout, partition sizes, display density.
 - Audio policy, mixer paths, media profiles, and codec configuration for MSM8226.
-- Radio (single-SIM) configuration and HIDL manifests for radio, light, and /e/OS 11 11 live-display features.
+- Radio (single-SIM) configuration and HIDL manifests for radio, light, and /e/OS live-display features.
 - SELinux additions covering firmware partitions, TEE SPI data, and a kernel UART workaround.
 - Zram-backed swap tuning and low-RAM properties for the 1.5 GB device.
 - Proprietary blob manifest with pinned SHA-1 hashes.
@@ -50,11 +50,11 @@ This repository is the middle layer: device trees inherit `millet.mk` and `Board
 
 | Device (codename / model) | SoC | Architecture | DTS file (kernel repo) | defconfig (kernel repo) | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | ---------------------- | ----------------------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletlte / SM-T335 (Tab 4 8.0 Wi-Fi); millet family shared | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (SKU variants r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | Not documented in this repository | eMMC | No — full tree not available | No — no emulator target | Not tested on hardware |
+| milletlte / SM-T335 (Tab 4 8.0 LTE); millet family shared | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (SKU variants r00–r04) | `arch/arm/configs/lineage_milletlte_defconfig` | Not documented in this repository | eMMC | No — full tree not available | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
-Place this repository at `device/samsung/milletlte-common` inside a synced /e/OS 11 11 tree, alongside the per-device tree and the kernel repository (see the device manifest). The extraction scripts must run from a device tree directory, not from this common tree:
+Place this repository at `device/samsung/milletlte-common` inside a synced /e/OS tree, alongside the per-device tree and the kernel repository (see the device manifest). The extraction scripts must run from a device tree directory, not from this common tree:
 
 ```bash
 # From device/samsung/milletlte (the device tree):
@@ -129,7 +129,7 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 ## Credits
 
-/e/OS 11 11 and CyanogenMod projects per file headers; Samsung for device firmware and blobs; The Linux Foundation for the init hook license lineage.
+/e/OS and CyanogenMod projects per file headers; Samsung for device firmware and blobs; The Linux Foundation for the init hook license lineage.
 
 ---
 
@@ -139,7 +139,7 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 ## العربية
 
-تهيئة أجهزة مشتركة (Common Device Configuration) لأجهزة Samsung Galaxy Tab 4 (‏millet‏) على /e/OS 11 11.
+تهيئة أجهزة مشتركة (Common Device Configuration) لأجهزة Samsung Galaxy Tab 4 (‏millet‏) على /e/OS.
 
 [English](#english)
 
@@ -147,18 +147,18 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 هذا المستودع هو شجرة الأجهزة المشتركة لعائلة Samsung Galaxy Tab 4، باسمها الداخلي `milletlte-common`. تستهلكه أشجار الأجهزة الفردية مثل `android_device_samsung_milletlte`، ويضم كل ما تتشاركه الأجهزة: تهيئة اللوحة (`BoardConfigCommon.mk`)، ومحتويات المنتج (`millet.mk`)، وتهيئة الصوت والوسائط، وتخطيطات المفاتيح، وإعدادات الاسترداد، وإضافات SELinux، وخطافات init، ومكتبات التجسير (shims)، وخصائص النظام، وقائمة الملفات الثنائية المملوكة، وسكربتات الاستخراج.
 
-يبني على `device/samsung/msm8226-common` (وفق the device manifest) وعلى مستودع نواة milletlte. الفرع يتتبع /e/OS 11 11 (أندرويد 11).
+يبني على `device/samsung/msm8226-common` (وفق the device manifest) وعلى مستودع نواة milletlte. الفرع يتتبع /e/OS (أندرويد 11).
 
 ## حالة المشروع ونطاق التحقق
 
 - تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وفروقات fstab بين فرعي `main` و`eos-11`.
-- لم يتم التحقق من: بناء كامل (يتطلب شجرة /e/OS 11 11 متزامَنة وشجرة `msm8226-common` وشجرة النواة وملفات المورد المستخرجة)، وأي اختبار على جهاز. لم يُوصَل عتاد.
+- لم يتم التحقق من: بناء كامل (يتطلب شجرة /e/OS متزامَنة وشجرة `msm8226-common` وشجرة النواة وملفات المورد المستخرجة)، وأي اختبار على جهاز. لم يُوصَل عتاد.
 
 ## المزايا
 
 - تهيئة لوحة مشتركة: صورة النواة وسطر الأوامر، وتخطيط صورة الإقلاع، وأحجام الأقسام، وكثافة الشاشة.
 - سياسة صوت ومزج مسارات وملفات وسائط وتهيئة مرمّزات لـ MSM8226.
-- تهيئة راديو (شريحة SIM واحدة) وبيانات HIDL للراديو والإضاءة وميزات LiveDisplay من /e/OS 11 11.
+- تهيئة راديو (شريحة SIM واحدة) وبيانات HIDL للراديو والإضاءة وميزات LiveDisplay من /e/OS.
 - إضافات SELinux تغطي أقسام البرنامج الثابت وبيانات TEE SPI وحل بديل لنواة UART.
 - ضبط zram والخصائص منخفضة الذاكرة (low-RAM) للجهاز ذا الـ 1.5 جيجابايت.
 - بيان blobs مملوكة ببصمات SHA-1 مثبتة.
@@ -184,11 +184,11 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletlte / SM-T335 (‏Tab 4 8.0 Wi-Fi)؛ ‏مشترك لعائلة millet | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (‏متغيرات SKU‏ r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletlte / SM-T335 (‏Tab 4 8.0 LTE)؛ ‏مشترك لعائلة millet | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏متغيرات SKU‏ r00–r04) | `arch/arm/configs/lineage_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
-ضع هذا المستودع في المسار `device/samsung/milletlte-common` داخل شجرة /e/OS 11 11 متزامَنة، بجانب شجرة الجهاز ومستودع النواة (راجع the device manifest). يجب تشغيل سكربتات الاستخراج من مجلد شجرة الجهاز وليس من هذه الشجرة المشتركة:
+ضع هذا المستودع في المسار `device/samsung/milletlte-common` داخل شجرة /e/OS متزامَنة، بجانب شجرة الجهاز ومستودع النواة (راجع the device manifest). يجب تشغيل سكربتات الاستخراج من مجلد شجرة الجهاز وليس من هذه الشجرة المشتركة:
 
 ```bash
 # من داخل device/samsung/milletlte (شجرة الجهاز):
@@ -263,6 +263,6 @@ android_device_samsung_milletlte-common/
 
 ## الاعتمادات
 
-مشروعا /e/OS 11 11 وCyanogenMod وفق رؤوس الملفات؛ وSamsung لبرنامجها الثنائي وملفات blobs؛ ومؤسسة Linux لأصل ترخيص خطاف init.
+مشروعا /e/OS وCyanogenMod وفق رؤوس الملفات؛ وSamsung لبرنامجها الثنائي وملفات blobs؛ ومؤسسة Linux لأصل ترخيص خطاف init.
 
 </div>
