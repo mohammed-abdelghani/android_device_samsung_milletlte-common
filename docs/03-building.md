@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced Pixel Experience 11 (Android 10) source tree.
+- A synced Pixel Experience Plus (Android 11) source tree.
 - This repository at `device/samsung/milletlte-common`.
 - `device/samsung/msm8226-common` (declared in the device manifest) and `android_kernel_samsung_milletlte` at `kernel/`.
 - A per-device tree such as `android_device_samsung_milletlte` at `device/samsung/milletlte`.
@@ -29,15 +29,15 @@ cd device/samsung/milletlte
 ./setup-makefiles.sh                # regenerates vendor makefiles only
 ```
 
-This tree's scripts then run `extract`/`write_makefiles` over `common-proprietary-files.txt` and chain into `vendor/samsung/msm8226-common/` scripts. Outside a synced Pixel Experience 11 tree they fail with `Unable to find helper script` — verified in this repository's sibling device tree.
+This tree's scripts then run `extract`/`write_makefiles` over `common-proprietary-files.txt` and chain into `vendor/samsung/msm8226-common/` scripts. Outside a synced Pixel Experience Plus tree they fail with `Unable to find helper script` — verified in this repository's sibling device tree.
 
 ## Blob list format
 
-`common-proprietary-files.txt` uses the Pixel Experience 11 `extract-utils` format: destination path, optional `:vendor/...` source remap, and optional `|<sha1>` pin. Many entries note the Samsung firmware they were taken from (e.g., Galaxy S5 / S5 Mini builds) in comments.
+`common-proprietary-files.txt` uses the Pixel Experience Plus `extract-utils` format: destination path, optional `:vendor/...` source remap, and optional `|<sha1>` pin. Many entries note the Samsung firmware they were taken from (e.g., Galaxy S5 / S5 Mini builds) in comments.
 
 ## Building the image
 
-Select `evolution_milletlte-userdebug` (or `-user`/`-eng`) and build with the standard Android flow (`lunch`/`breakfast`, then `m`); see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete tree set and extracted blobs.
+Select `aosp_milletlte-userdebug` (or `-user`/`-eng`) and build with the standard Android flow (`lunch`/`breakfast`, then `m`); see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete tree set and extracted blobs.
 
 ## Verifying this repository alone
 
@@ -53,7 +53,7 @@ scripts/check-docs.sh                          # documentation consistency
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
 | `error: This is a script in a common tree` | Script run directly instead of via the device tree | Run `./extract-files.sh` from `device/samsung/milletlte` |
-| `Unable to find helper script` | Missing Pixel Experience 11 `tools/extract-utils` | Run inside a synced source tree |
+| `Unable to find helper script` | Missing Pixel Experience Plus `tools/extract-utils` | Run inside a synced source tree |
 | Build errors about `msm8226-common` | Missing sibling dependency | Sync `android_device_samsung_msm8226-common` per the device manifest |
 | Wrong partition layout at boot | fstab/`BOARD_*PARTITION_SIZE` mismatch with device firmware | Compare `rootdir/etc/fstab.qcom` and `BoardConfigCommon.mk` against the target SKU |
 
@@ -67,7 +67,7 @@ scripts/check-docs.sh                          # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر Pixel Experience 11 (أندرويد 11) متزامَنة.
+- شجرة مصدر Pixel Experience Plus (أندرويد 11) متزامَنة.
 - هذا المستودع في المسار `device/samsung/milletlte-common`.
 - `device/samsung/msm8226-common` (مُعلَن في the device manifest) و`android_kernel_samsung_milletlte` في المسار `kernel/`.
 - شجرة جهاز فردية مثل `android_device_samsung_milletlte` في المسار `device/samsung/milletlte`.
@@ -89,15 +89,15 @@ cd device/samsung/milletlte
 ./setup-makefiles.sh                # يعيد توليد ملفات makefiles للمورد فقط
 ```
 
-تشغّل سكربتات هذه الشجرة عندها `extract`/`write_makefiles` على `common-proprietary-files.txt` وتتصل بسكربتات `vendor/samsung/msm8226-common/`. وخارج شجرة Pixel Experience 11 متزامَنة تفشل بالرسالة `Unable to find helper script` — وقد تم التحقق من ذلك في شجرة الجهاز المرافقة.
+تشغّل سكربتات هذه الشجرة عندها `extract`/`write_makefiles` على `common-proprietary-files.txt` وتتصل بسكربتات `vendor/samsung/msm8226-common/`. وخارج شجرة Pixel Experience Plus متزامَنة تفشل بالرسالة `Unable to find helper script` — وقد تم التحقق من ذلك في شجرة الجهاز المرافقة.
 
 ## صيغة قائمة blobs
 
-يستخدم `common-proprietary-files.txt` صيغة `extract-utils` الخاصة بـ Pixel Experience 11: مسار الوجهة، وإعادة توجيه مصدر اختيارية `:vendor/...`، وتثبيت `|<sha1>` اختياري. وتذكر عدة مدخلات في التعليقات إصدار firmware من Samsung الذي أُخذت منه (مثل بناءات Galaxy S5 / S5 Mini).
+يستخدم `common-proprietary-files.txt` صيغة `extract-utils` الخاصة بـ Pixel Experience Plus: مسار الوجهة، وإعادة توجيه مصدر اختيارية `:vendor/...`، وتثبيت `|<sha1>` اختياري. وتذكر عدة مدخلات في التعليقات إصدار firmware من Samsung الذي أُخذت منه (مثل بناءات Galaxy S5 / S5 Mini).
 
 ## بناء الصورة
 
-اختر `evolution_milletlte-userdebug` (أو `-user`/`-eng`) وابنِ بالتدفق القياسي لأندرويد (`lunch`/`breakfast` ثم `m`)؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب مجموعة الأشجار كاملة وملفات blobs المستخرجة.
+اختر `aosp_milletlte-userdebug` (أو `-user`/`-eng`) وابنِ بالتدفق القياسي لأندرويد (`lunch`/`breakfast` ثم `m`)؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب مجموعة الأشجار كاملة وملفات blobs المستخرجة.
 
 ## التحقق من هذا المستودع منفردًا
 
@@ -113,7 +113,7 @@ scripts/check-docs.sh                          # اتساق الوثائق
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
 | `error: This is a script in a common tree` | تشغيل السكربت مباشرة بدلًا من شجرة الجهاز | شغّل `./extract-files.sh` من `device/samsung/milletlte` |
-| `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ Pixel Experience 11 | شغّل داخل شجرة مصدر متزامَنة |
+| `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ Pixel Experience Plus | شغّل داخل شجرة مصدر متزامَنة |
 | أخطاء بناء تتعلق بـ `msm8226-common` | غياب التبعية الشقيقة | زامن `android_device_samsung_msm8226-common` وفق the device manifest |
 | تخطيط أقسام خاطئ عند الإقلاع | عدم تطابق fstab/`BOARD_*PARTITION_SIZE` مع firmware الجهاز | قارن `rootdir/etc/fstab.qcom` و`BoardConfigCommon.mk` مع SKU المستهدف |
 
