@@ -64,7 +64,7 @@
 | `debug.hwui.use_buffer_age` | `true` | Enables buffer-age rendering path. |
 | `ro.bluetooth.sap`, `ro.bluetooth.dun` | `false` | Disables Bluetooth SAP and DUN profiles. |
 | `ro.qc.sdk.gestures.camera`, `ro.qc.sdk.camera.facialproc`, `ro.qc.sdk.sensors.gestures` | `false` | Disables sensor gesture features. |
-| `ro.evolution.build.vendor_security_patch` | `2017-08-01` | Vendor security patch level string reported to the system. |
+| `ro.crdroid.build.vendor_security_patch` | `2017-08-01` | Vendor security patch level string reported to the system. |
 | `wifi.interface` | `wlan0` | Wi-Fi interface name. |
 | `dalvik.vm.heapsize` | `256m` | Dalvik heap cap tuned for 1.5 GB RAM. |
 
@@ -164,7 +164,7 @@
 | `debug.hwui.use_buffer_age` | `true` | يفعّل مسار عرض buffer-age. |
 | `ro.bluetooth.sap`، `ro.bluetooth.dun` | `false` | يعطّل ملفي SAP وDUN للبلوتوث. |
 | `ro.qc.sdk.gestures.camera`، `ro.qc.sdk.camera.facialproc`، `ro.qc.sdk.sensors.gestures` | `false` | يعطّل ميزات إيماءات الحساسات. |
-| `ro.evolution.build.vendor_security_patch` | `2017-08-01` | سلسلة مستوى تصحيح أمان المورد المُبلَّغة للنظام. |
+| `ro.crdroid.build.vendor_security_patch` | `2017-08-01` | سلسلة مستوى تصحيح أمان المورد المُبلَّغة للنظام. |
 | `wifi.interface` | `wlan0` | اسم واجهة Wi-Fi. |
 | `dalvik.vm.heapsize` | `256m` | سقف heap لـ Dalvik مضبوط لـ 1.5 جيجابايت RAM. |
 
