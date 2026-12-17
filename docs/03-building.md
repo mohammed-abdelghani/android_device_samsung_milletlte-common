@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced LineageOS 18.1 (Android 10) source tree.
+- A synced LineageOS 18.1 (Android 11) source tree.
 - This repository at `device/samsung/milletlte-common`.
 - `device/samsung/msm8226-common` (declared in the device manifest) and `android_kernel_samsung_milletlte` at `kernel/`.
 - A per-device tree such as `android_device_samsung_milletlte` at `device/samsung/milletlte`.
@@ -37,7 +37,7 @@ This tree's scripts then run `extract`/`write_makefiles` over `common-proprietar
 
 ## Building the image
 
-Select `evolution_milletlte-userdebug` (or `-user`/`-eng`) and build with the standard Android flow (`lunch`/`breakfast`, then `m`); see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete tree set and extracted blobs.
+Select `lineage_milletlte-userdebug` (or `-user`/`-eng`) and build with the standard Android flow (`lunch`/`breakfast`, then `m`); see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete tree set and extracted blobs.
 
 ## Verifying this repository alone
 
@@ -97,7 +97,7 @@ cd device/samsung/milletlte
 
 ## بناء الصورة
 
-اختر `evolution_milletlte-userdebug` (أو `-user`/`-eng`) وابنِ بالتدفق القياسي لأندرويد (`lunch`/`breakfast` ثم `m`)؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب مجموعة الأشجار كاملة وملفات blobs المستخرجة.
+اختر `lineage_milletlte-userdebug` (أو `-user`/`-eng`) وابنِ بالتدفق القياسي لأندرويد (`lunch`/`breakfast` ثم `m`)؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب مجموعة الأشجار كاملة وملفات blobs المستخرجة.
 
 ## التحقق من هذا المستودع منفردًا
 
