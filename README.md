@@ -50,7 +50,7 @@ This repository is the middle layer: device trees inherit `millet.mk` and `Board
 
 | Device (codename / model) | SoC | Architecture | DTS file (kernel repo) | defconfig (kernel repo) | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | ---------------------- | ----------------------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletlte / SM-T335 (Tab 4 8.0 Wi-Fi); millet family shared | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (SKU variants r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | Not documented in this repository | eMMC | No — full tree not available | No — no emulator target | Not tested on hardware |
+| milletlte / SM-T335 (Tab 4 8.0 LTE); millet family shared | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (SKU variants r00–r04) | `arch/arm/configs/evolution_milletlte_defconfig` | Not documented in this repository | eMMC | No — full tree not available | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
@@ -184,7 +184,7 @@ Evolution X and CyanogenMod projects per file headers; Samsung for device firmwa
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletlte / SM-T335 (‏Tab 4 8.0 Wi-Fi)؛ ‏مشترك لعائلة millet | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (‏متغيرات SKU‏ r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletlte / SM-T335 (‏Tab 4 8.0 LTE)؛ ‏مشترك لعائلة millet | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏متغيرات SKU‏ r00–r04) | `arch/arm/configs/evolution_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
