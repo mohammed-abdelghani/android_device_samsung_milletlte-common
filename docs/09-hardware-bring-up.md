@@ -95,7 +95,7 @@ adb shell df -h /data
 
 ## فحوصات الراديو (غير منفَّذة)
 
-الجهاز Wi-Fi فقط؛ وتوجد تهيئة راديو SIM واحدة لعائلة millet. تحقق من بدء `rild` (`adb shell getprop init.svc.rild)` ومن تسجيل خدمة `android.hardware.radio@1.1` بنمط HIDL، دون توقع خدمة خلوية على نسخة Wi-Fi.
+الجهاز نسخة LTE؛ وتوجد تهيئة راديو SIM واحدة لعائلة millet. تحقق من بدء `rild` (`adb shell getprop init.svc.rild)` ومن تسجيل خدمة `android.hardware.radio@1.1` بنمط HIDL، وأن بيانات الجوال والمكالمات تعمل.
 
 ## فحوصات SELinux (غير منفَّذة)
 
